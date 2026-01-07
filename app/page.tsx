@@ -1,65 +1,84 @@
-import Image from "next/image";
+"use client";
+
+import IntroBanner from "./components/IntroBanner";
+import ProjectCarousel from "./components/ProjectCarousel";
+
+// Data as provided by USER_REQUEST
+const myTechnologies = [
+  { name: "HTML", category: "Frontend" },
+  { name: "CSS", category: "Frontend" },
+  { name: "JavaScript", category: "Frontend" },
+  { name: "Next.js", category: "Frontend" },
+  { name: "Bootstrap CSS", category: "Frontend" },
+  { name: "Tailwind CSS", category: "Frontend" },
+  { name: "Node.js", category: "Backend" },
+  { name: "Express.js", category: "Backend" },
+  { name: "Python", category: "Backend" },
+  { name: "Django", category: "Backend" },
+  { name: "Supabase", category: "Backend" },
+  { name: "Alibaba Cloud", category: "Technologies" },
+  { name: "Git", category: "Technologies" }
+] as const;
+
+const portfolioItems = [
+  {
+    title: "MGC E-commerce Website",
+    url: "https://mgc-ecom-website.vercel.app/",
+    description: "A modern e-commerce interface with complete ordering capabilities. I pioneered the development of the product selling part of our organization.",
+    techStack: ["Bootstrap", "JQuery", "Javascript", "Supabase"],
+    contribution: "Full Stack",
+    isLive: true,
+    height: "h-96"
+  },
+  {
+    title: "Pasig Onebiz",
+    url: "https://pasig-onebiz.vercel.app/",
+    description: "A modern solution to long process needed to procure business permits in the Philippines, narrowed down to Pasig City for scope with AI OCR ID recognition for faster input of data.",
+    techStack: ["HTML", "CSS", "JavaScript", "Express.js", "Node.js"],
+    contribution: "Full Stack",
+    isLive: false,
+    statusText: "Archived (Front-end only hosted)"
+  },
+  {
+    title: "TekoLingo",
+    url: "https://tekolingofrontend.vercel.app/",
+    description: "An AI-enhanced cybersecurity LMS Integration, utilizing Qwen AI for adaptive text lessons and gamified scam simulations, to empower children and seniors against manipulation and online threats.",
+    techStack: ["React Native", "Expo", "Django", "Alibaba Cloud: Qwen-Flash"],
+    contribution: "Backend",
+    isLive: false,
+    statusText: "Archived (Front-end only hosted)"
+  },
+  {
+    title: "Classic Project Management System",
+    url: "https://neco-price-comparison-app.vercel.app/",
+    description: "A modern project management system with the ability to log invoices and change prices of items. Integrates a fuzzy search and a pdf generator/viewer for project summaries. The project is actually an electron app, here is the frontend version.",
+    techStack: ["React", "Tailwind CSS", "Electron", "Node.js"],
+    contribution: "Full Stack",
+    isLive: false,
+    statusText: "Archived (Front-end only hosted)"
+  }
+];
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="min-h-screen text-foreground selection:bg-tokyo-blue/30 selection:text-tokyo-cyan overflow-x-hidden">
+      <IntroBanner />
+
+      <div className="container mx-auto px-4 py-20 min-h-screen flex flex-col items-center justify-center text-center">
+
+        {/* Header Section */}
+        <div className="mb-5 space-y-4">
+          <h2 className="text-2xl md:text-3xl font-bold text-tokyo-purple tracking-widest uppercase opacity-80">
+            My Websites
+          </h2>
+          <div className="h-1 w-20 bg-gradient-to-r from-tokyo-blue to-transparent mx-auto rounded-full"></div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* Carousel Section */}
+        <div className="w-full">
+          <ProjectCarousel items={portfolioItems} allTech={[...myTechnologies]} />
         </div>
-      </main>
-    </div>
+      </div>
+    </main>
   );
 }
