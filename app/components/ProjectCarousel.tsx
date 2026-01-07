@@ -114,7 +114,7 @@ export default function ProjectCarousel({ items, allTech }: ProjectCarouselProps
                         className="absolute w-full flex justify-center"
                     >
                         <Monitor>
-                            <div className="w-full h-full flex flex-col items-center justify-center bg-tokyo-bg relative group-monitor">
+                            <div className="w-full h-full flex flex-col items-center justify-center bg-white relative group-monitor">
 
                                 {/* Iframe or Placeholder */}
                                 {currentItem.url ? (
